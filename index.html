@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+    <meta
+      name="description"
+      content="A dynamic quiz application with customizable settings and animated effects."
+    />
+    <link rel="icon" href="./images/quiz.png" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Particles.js Container -->
+    <div id="particles-js" class="particles-js"></div>
+
+    <div class="quiz-container">
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="loading-overlay d-none">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3">Fetching questions...</p>
+      </div>
+
+      <!-- Settings View -->
+      <div
+        id="settings"
+        class="settings text-center animate__animated animate__fadeIn"
+      >
+        <h1><i class="fas fa-brain me-2"></i>Quiz App</h1>
+        <form id="settings-form" class="row g-3">
+          <div class="col-12">
+            <label for="amount" class="form-label"
+              >Number of Questions (1-50)</label
+            >
+            <input
+              type="number"
+              id="amount"
+              class="form-control"
+              value="10"
+              min="1"
+              max="50"
+              required
+            />
+          </div>
+
+          <div class="col-md-6 col-12">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" class="form-select">
+              <option value="9">General Knowledge</option>
+              <option value="18">Science: Computers</option>
+              <option value="11">Entertainment: Film</option>
+              <option value="21">Sports</option>
+              <option value="23">History</option>
+              <option value="27">Animals</option>
+              <option value="12">Entertainment: Music</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 col-12">
+            <label for="difficulty" class="form-label">Difficulty</label>
+            <select id="difficulty" class="form-select">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-main w-100">
+              <i class="fas fa-play me-2"></i>Start Quiz
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Quiz View -->
+      <div id="quiz" class="quiz animate__animated animate__fadeIn">
+        <h1 id="question-text" class="question-text text-start">
+          Question here...
+        </h1>
+        <!-- Timer -->
+        <div id="timer" class="timer">
+          <div class="timer-top">
+            <span id="time-remaining" class="time-remaining">15</span>
+            <span class="timer-label">seconds left</span>
+          </div>
+          <div class="timer-bar" aria-hidden="true">
+            <div id="timer-fill" class="timer-fill"></div>
+          </div>
+        </div>
+        <div id="choices-container">
+          <!-- Choices loaded here -->
+        </div>
+
+        <div id="progress">
+          Question <span id="current-q">1</span> of <span id="total-q">10</span>
+        </div>
+      </div>
+
+      <!-- Results View -->
+      <div
+        id="results"
+        class="results text-center d-none animate__animated animate__fadeIn"
+      >
+        <h2 class="mb-3">Quiz Complete!</h2>
+        <p class="fs-4">Your Score:</p>
+        <p class="display-3 fw-bold" id="final-score">0 / 0</p>
+        <p class="text-success fs-5" id="feedback-message"></p>
+        <button id="restart-btn" class="btn btn-main mt-4">
+          <i class="fas fa-redo-alt me-2"></i>Try Again
+        </button>
+      </div>
+    </div>
+
+    <!-- Particles.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Custom JS -->
+    <script type="module" src="./js/index.js"></script>
+  </body>
+</html>
